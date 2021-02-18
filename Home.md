@@ -7,6 +7,7 @@ Cross-Platform Monitoring Agent for [openITCOCKPIT](github.com/it-novum/openITCO
 * [Join Development](https://github.com/it-novum/openitcockpit-agent-go/wiki/Join-Development)
 * [openITCOCKPIT API](https://github.com/it-novum/openitcockpit-agent-go/wiki/openITCOCKPIT-API)
 * [Web server API](https://github.com/it-novum/openitcockpit-agent-go/wiki/Web-server-API)
+* [Windows Service Configuration](https://github.com/it-novum/openitcockpit-agent-go/wiki/Windows-Service-Configuration)
 
 ## Do you want to improve this documentation?
 If you found any issues or errors in the Wiki, please feel free to edit the page.
