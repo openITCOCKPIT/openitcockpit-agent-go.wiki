@@ -2,6 +2,14 @@
 
 Cross-Platform Monitoring Agent for [openITCOCKPIT](github.com/it-novum/openITCOCKPIT) written in Go
 
+## Table of contents
+* [Build binary](https://github.com/it-novum/openitcockpit-agent-go/wiki/Build-binary)
+* [Join Development](https://github.com/it-novum/openitcockpit-agent-go/wiki/Join-Development)
+* [openITCOCKPIT API](https://github.com/it-novum/openitcockpit-agent-go/wiki/openITCOCKPIT-API)
+* [Web server API](https://github.com/it-novum/openitcockpit-agent-go/wiki/Web-server-API)
 
-
+## Do you want to improve this documentation?
 If you found any issues or errors in the Wiki, please feel free to edit the page.
+
+## Did you found a bug or having issues?
+Please do not hesitate to [create an issue](https://github.com/it-novum/openitcockpit-agent-go/issues) or sending a [pull request](https://github.com/it-novum/openitcockpit-agent-go/pulls).
