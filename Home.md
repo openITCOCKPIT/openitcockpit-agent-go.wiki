@@ -3,6 +3,7 @@
 Cross-Platform Monitoring Agent for [openITCOCKPIT](github.com/it-novum/openITCOCKPIT) written in Go
 
 ## Table of contents
+* [Agent Overview](https://github.com/it-novum/openitcockpit-agent-go/wiki/Agent-Overview)
 * [Build binary](https://github.com/it-novum/openitcockpit-agent-go/wiki/Build-binary)
 * [Debugging](https://github.com/it-novum/openitcockpit-agent-go/wiki/Debugging)
 * [Define custom checks](https://github.com/it-novum/openitcockpit-agent-go/wiki/Define-custom-checks)
