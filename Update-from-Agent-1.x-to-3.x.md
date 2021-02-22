@@ -7,6 +7,7 @@ Agents that are running in _Push Mode_ needs to be removed and re added from scr
 We apologize for any inconvenience.
 
 ## Table of contents
+* [Requirements](#requirements)
 * [Pull Mode](#pull-mode)
 * [Push Mode](#push-mode)
 * [Required configuration changes](#required-configuration-changes)
@@ -15,6 +16,9 @@ We apologize for any inconvenience.
 * [Arch Linux](#arch-linux)
 * [Windows](#windows)
 * [macOS](#macos)
+
+## Requirements
+- openITCOCKPIT >= 4.2
 
 ## Pull Mode
 openITCOCKPIT will automatically update your existing configuration for the openITCOCKPIT Monitoring Agent 3.x. Due to the fact that some checks have changed or got removed you should check for any services in Unknown state.
