@@ -9,6 +9,7 @@ We apologize for any inconvenience.
 ## Table of contents
 * [Pull Mode](#pull-mode)
 * [Push Mode](#push-mode)
+* [Required configuration changes](#required-configuration-changes)
 * [Debian and Ubuntu](#debian-and-ubuntu)
 * [Red Hat Linux / CentOS / openSUSE](#red-hat-linux--centos--opensuse)
 * [Arch Linux](#arch-linux)
@@ -22,6 +23,8 @@ Resolve services in unknown state
 1. Open the drop down menu of the host and click on "openITCOCKPIT Agent discovery" to start the wizard
 2. Follow the steps and re add all your services.
 
+## Required configuration changes
+Comment out all blank values like `certfile =`, `autossl-csr-file =`, `auth =` and so on in `config.cnf` and `customchecks.cnf`
 
 ## Push Mode
 Unfortunately the authentication and authorization method has completely changed and cannot be migrated automatically. There is no real upgrade path for Agents running in _Push Mode_ 😔
