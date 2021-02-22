@@ -16,9 +16,26 @@ apt-get install ./openitcockpit-agent_3.x.x_amd64.deb
 apt will ask you if you want to keep your current configuration files `/etc/openitcockpit-agent/config.ini` and `/etc/openitcockpit-agent/customchecks.ini`. Confirm with `N` or `O` to keep your current configuration.
 
 ## Red Hat Linux / CentOS / openSUSE
+Download the latest `openitcockpit-agent-3.x.x-1.x86_64.rpm` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases).
+
+### Uninstall old Agent
+```
+rpm -e openitcockpit-agent
+```
+
+### Install new Agent
+```
+rpm -i openitcockpit-agent-3.x.x-x.x86_64.rpm
+```
+
+Copy old configuration
+```
+mv /etc/openitcockpit-agent/config.cnf.rpmsave /etc/openitcockpit-agent/config.ini
+systemctl restart openitcockpit-agent
+```
 
 ## Arch Linux
-Download the latest `openitcockpit-agent-3.x.x-1-x86_64.pkg.tar.zst` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases) and install the package via apt.
+Download the latest `openitcockpit-agent-3.x.x-1-x86_64.pkg.tar.zst` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases).
 
 ### Uninstall old Agent
 ```
