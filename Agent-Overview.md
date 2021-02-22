@@ -4,6 +4,12 @@
   - [Pull Mode](#pull-mode)
   - [Push Mode](#push-mode)
 * [Security concept](#security-concept)
+  - [Auto-TLS (Pull Mode)](#auto-tls-pull-mode)
+  - [HTTPS (Pull Mode)](#https-pull-mode)
+  - [HTTPS (Push Mode)](#https-push-mode)
+  - [HTTP (Pull mode - not recommended)](#http-pull-mode---not-recommended)
+  - [Basic Authentication](#basic-authentication)
+* [Start Monitoring](#start-monitoring)
 
 ## What is the openITCOCKPIT Monitoring Agent
 Based on the programming language Go, the openITCOCKPIT Monitoring Agent is a cross-platform application to gather basic information and metrics about the operating system, running services, programs and sensors.
@@ -43,3 +49,39 @@ The Agent's in-build web server is disabled in Push mode. You can enable it via 
 Communication way: `openITCOCKPIT Monitoring Agent => openITCOCKPIT Monitoring Server (HTTPS)`
 
 ## Security concept
+Unlike most other tools, **we decided to enable encryption by default**. All Agents are independent from each other so you can choose the perfect communication and encryption method for each Agent.
+
+### Auto-TLS (Pull Mode)
+Auto-TLS is the recommended communication type for Agents running in Pull Mode. The openITCOCKPIT Monitoring Server pull an 
+Certificate Signing Request (CSR) from the Agent and sign a unique certificate for the particular Agent. As soon as the _certificate handshake_ was successful the openITCOCKPIT Server will never ever again send an unencrypted connection to the openITCOCKPIT Monitoring Agent.
+
+In addition the certificate will be used for authentication purpose (TLS Client Certificate Authentication). Only the openITCOCKPIT Monitoring Server can query the check results from the openITCOCKPIT Monitoring Server.
+
+### HTTPS (Pull Mode)
+If you don't want to use Auto-TLS it is also possible to provide own certificates for HTTPS. In this case you have to enable [Basic Authentication](#basic-authentication) to protect the Agent from unauthorized access.
+
+### HTTPS (Push Mode)
+In Push Mode the communication gets encrypted by the HTTPS configuration of the openITCOCKPIT Monitoring Server. By default, the Agent will not verify the certificates to enable the usage of self-signed certificates. Certificate validation can be enabled in the `config.ini` of the Agent.
+```ini
+# Enable this option when your openITCOCKPIT server uses valid TLS certificates
+# like from Let's Encrypt
+verify-server-certificate = False
+```
+The Agent's in-build web server is disabled in Push Mode. If you enable it enable [Basic Authentication](#basic-authentication) to protect the Agent from unauthorized access.
+
+### HTTP (Pull mode - not recommended)
+It is also possible to use an unencrypted plaintext HTTP communication, but you explicitly have to enable it by yourself. You can enable [Basic Authentication](#basic-authentication) to protect the Agent from unauthorized access.
+
+### Basic Authentication
+HTTP Basic Authentication can be enabled in the `config.ini`
+```ini
+# Enable HTTP Basic Authentication
+# Disabled if blank
+# Example: auth = user:password
+auth = user:password
+```
+
+## Start Monitoring
+Open the openITCOCKPIT web interface and navigate to `openITCOCKPIT Agent -> Agent Wizard` and select the host you want to monitor. Follow the wizard to monitor your target system with the openITCOCKPIT Monitoring Agent in 5 steps. The wizard covers everything from choosing the communication method over installing and configuring the Agent to creating the services.
+
+The [openITCOCKPIT Beginners guide](https://openitcockpit.io/beginners/11-monitoring-through-openitcockpit-agent/) covers all steps in detail.
