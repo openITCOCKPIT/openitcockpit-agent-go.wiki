@@ -75,6 +75,17 @@ sudo pacman -U openitcockpit-agent-3.x.x-x-x86_64.pkg.tar.zst
 ```
 
 ## Windows
+Download the latest `openitcockpit-agent-3.x.x-amd64.msi` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases).
+
+Double click on the file to run the graphical installer. The MSI will automatically uninstall any old versions.
+
+Copy old configuration
+1. Stop service `openITCOCKPITAgent`
+2. Open `C:\Program Files\it-novum\openitcockpit-agent` with Windows Explorer
+3. Delete the default `config.ini` and `customchecks.ini`
+4. Rename the file `config.cnf` to `config.ini` and `customchecks.cnf` to `customchecks.ini`.
+5. Start service `openITCOCKPITAgent`
+
 
 ## macOS
 
