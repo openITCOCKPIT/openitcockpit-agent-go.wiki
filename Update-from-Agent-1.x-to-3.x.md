@@ -1,11 +1,36 @@
-This documentation describes the best practice method of how to update from openITCOCKPIT Monitoring Agent Version 1.x (Python Agent) to Version 3.x (Go Agent).
+This documentation describes the best practice method of how to update from openITCOCKPIT Monitoring Agent Version 1.x (Python Agent, EOL) to Version 3.x (Go Agent).
+
+Due to massive technical changes and improvements the update from version 1.x to 3.x isn't that seamless as you are used to it form the openITCOCKPIT ecosystem. Most of the services from Agents that are running in _Pull Mode_ should be fine. Some services like QEMU monitoring have been replaced. Others like support for Fans have been removed.
+
+Agents that are running in _Push Mode_ needs to be removed and re added from scratch.
+
+We apologize for any inconvenience.
 
 ## Table of contents
+* [Pull Mode](#pull-mode)
+* [Push Mode](#push-mode)
 * [Debian and Ubuntu](#debian-and-ubuntu)
 * [Red Hat Linux / CentOS / openSUSE](#red-hat-linux--centos--opensuse)
 * [Arch Linux](#arch-linux)
 * [Windows](#windows)
 * [macOS](#macos)
+
+## Pull Mode
+openITCOCKPIT will automatically update your existing configuration for the openITCOCKPIT Monitoring Agent 3.x. Due to the fact that some checks have changed or got removed you should check for any services in Unknown state.
+
+Resolve services in unknown state
+1. Open the drop down menu of the host and click on "openITCOCKPIT Agent discovery" to start the wizard
+2. Follow the steps and re add all your services.
+
+
+## Push Mode
+Unfortunately the authentication and authorization method has completely changed and cannot be migrated automatically. There is no real upgrade path for Agents running in _Push Mode_ 😔
+
+Hosts that are running in Push Mode needs to get added to the monitoring System.
+1. Uninstall the Agent on the target device
+2. Delete all Services that are monitored through the openITCOCKPIT Monitoring Agent
+3. Open the drop down menu of the host and click on "openITCOCKPIT Agent discovery" to start the wizard
+4. Follow the steps and re add all your services.
 
 ## Debian and Ubuntu
 Download the latest `openitcockpit-agent_3.x.x_amd64.deb` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases) and install the package via apt.
@@ -30,7 +55,9 @@ rpm -i openitcockpit-agent-3.x.x-x.x86_64.rpm
 
 Copy old configuration
 ```
-mv /etc/openitcockpit-agent/config.cnf.rpmsave /etc/openitcockpit-agent/config.ini
+mv -f /etc/openitcockpit-agent/config.cnf.rpmsave /etc/openitcockpit-agent/config.ini
+mv -f /etc/openitcockpit-agent/customchecks.cnf.rpmsave /etc/openitcockpit-agent/customchecks.ini
+
 systemctl restart openitcockpit-agent
 ```
 
