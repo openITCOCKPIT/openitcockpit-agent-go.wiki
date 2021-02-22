@@ -69,3 +69,7 @@ We could also do this, as the changes should be minor, but we don't have any tes
 ```
 CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -o agent main.go
 ```
+
+See the [full list of supported operating systems and cpu architectures](https://github.com/golang/go/blob/master/src/go/build/syslist.go#L10-L11) of the Go programming language.
+
+Please notice: The openITCOCKPIT Monitoring Agent was built to run on Linux, Windows and macOS with the main focus to be compatible with amd64 and arm64 processors. If you try to build the code for any other architecture or OS, please keep in mind that maybe the underlying libraries needs to be patched as well.
