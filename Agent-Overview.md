@@ -82,6 +82,6 @@ auth = user:password
 ```
 
 ## Start Monitoring
-Open the openITCOCKPIT web interface and navigate to `openITCOCKPIT Agent -> Agent Wizard` and select the host you want to monitor. Follow the wizard to monitor your target system with the openITCOCKPIT Monitoring Agent in 5 steps. The wizard covers everything from choosing the communication method over installing and configuring the Agent to creating the services.
+Open the openITCOCKPIT web interface and navigate to `openITCOCKPIT Agent -> Agent Wizard` and select the host you want to monitor. Follow the wizard to monitor your target system with the openITCOCKPIT Monitoring Agent in 5 steps. The wizard covers everything from choosing the communication method over installing and configuring the Agent up to service creation.
 
 The [openITCOCKPIT Beginners guide](https://openitcockpit.io/beginners/11-monitoring-through-openitcockpit-agent/) covers all steps in detail.
