@@ -1,5 +1,37 @@
 This documentation describes the best practice method of how to update from openITCOCKPIT Monitoring Agent Version 1.x (Python Agent) to Version 3.x (Go Agent).
 
+## Table of contents
+* [Debian and Ubuntu](#debian-and-ubuntu)
+* [Red Hat Linux / CentOS / openSUSE](#red-hat-linux--centos--opensuse)
+* [Arch Linux](#arch-linux)
+* [Windows](#windows)
+* [macOS](#macos)
+
+## Debian and Ubuntu
+Download the latest `openitcockpit-agent_3.x.x_amd64.deb` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases) and install the package via apt.
+```
+apt-get install ./openitcockpit-agent_3.x.x_amd64.deb
+```
+
+apt will ask you if you want to keep your current configuration files `/etc/openitcockpit-agent/config.ini` and `/etc/openitcockpit-agent/customchecks.ini`. Confirm with `N` or `O` to keep your current configuration.
+
+## Red Hat Linux / CentOS / openSUSE
+
+## Arch Linux
+Download the latest `openitcockpit-agent-3.x.x-1-x86_64.pkg.tar.zst` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases) and install the package via apt.
+
+### Uninstall old Agent
+```
+sudo pacman -R openitcockpit-agent
+```
+
+### Install new Agent
+```
+sudo pacman -U openitcockpit-agent-3.x.x-x-x86_64.pkg.tar.zst
+```
+
+## Windows
+
 ## macOS
 
 ### Uninstall old Agent
