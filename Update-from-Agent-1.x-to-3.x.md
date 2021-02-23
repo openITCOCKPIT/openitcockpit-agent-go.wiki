@@ -30,6 +30,12 @@ Resolve services in unknown state
 ## Required configuration changes
 Comment out all blank values like `certfile =`, `autossl-csr-file =`, `auth =` and so on in `config.cnf` and `customchecks.cnf`
 
+Also rename `customchecks.cfg` to `customchecks.ini` or comment out the line so the Agent will use the platform specific default path.
+```ini
+customchecks = /etc/openitcockpit-agent/customchecks.ini
+```
+
+
 ## Push Mode
 Unfortunately the authentication and authorization method has completely changed and cannot be migrated automatically. There is no real upgrade path for Agents running in _Push Mode_ 😔
 
