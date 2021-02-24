@@ -63,13 +63,16 @@ rpm -e openitcockpit-agent
 
 ### Install new Agent
 ```
+cp /etc/openitcockpit-agent/config.cnf /etc/openitcockpit-agent/config.cnf.save
+cp /etc/openitcockpit-agent/customchecks.cnf /etc/openitcockpit-agent/customchecks.cnf.save
+
 rpm -i openitcockpit-agent-3.x.x-x.x86_64.rpm
 ```
 
 Copy old configuration
 ```
-mv -f /etc/openitcockpit-agent/config.cnf.rpmsave /etc/openitcockpit-agent/config.ini
-mv -f /etc/openitcockpit-agent/customchecks.cnf.rpmsave /etc/openitcockpit-agent/customchecks.ini
+mv /etc/openitcockpit-agent/config.cnf.save /etc/openitcockpit-agent/config.ini
+mv /etc/openitcockpit-agent/customchecks.cnf.save /etc/openitcockpit-agent/customchecks.ini
 
 systemctl restart openitcockpit-agent
 ```
