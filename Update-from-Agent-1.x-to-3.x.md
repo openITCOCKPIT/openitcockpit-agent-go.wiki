@@ -79,12 +79,20 @@ Download the latest `openitcockpit-agent-3.x.x-1-x86_64.pkg.tar.zst` package fro
 
 ### Uninstall old Agent
 ```
-sudo pacman -R openitcockpit-agent
+cp /etc/openitcockpit-agent/config.cnf /etc/openitcockpit-agent/config.cnf.save
+cp /etc/openitcockpit-agent/customchecks.cnf /etc/openitcockpit-agent/customchecks.cnf.save
+
+pacman -R openitcockpit-agent
 ```
 
 ### Install new Agent
 ```
-sudo pacman -U openitcockpit-agent-3.x.x-x-x86_64.pkg.tar.zst
+pacman -U openitcockpit-agent-3.x.x-x-x86_64.pkg.tar.zst
+
+mv /etc/openitcockpit-agent/config.cnf.save /etc/openitcockpit-agent/config.ini
+mv /etc/openitcockpit-agent/customchecks.cnf.save /etc/openitcockpit-agent/customchecks.ini
+
+systemctl restart openitcockpit-agent
 ```
 
 ## Windows
