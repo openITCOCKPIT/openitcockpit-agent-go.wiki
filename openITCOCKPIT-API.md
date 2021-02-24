@@ -29,7 +29,7 @@ Status: 201 Created
 ```
 
 ### Check authorization state of existing agents
-Request: POST `/register_agent.json`
+Request: POST `/agentconnector/register_agent.json`
 ```
 Status: 200 OK
 {
