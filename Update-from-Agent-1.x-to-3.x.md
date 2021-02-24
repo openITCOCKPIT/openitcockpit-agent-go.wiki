@@ -58,19 +58,16 @@ Download the latest `openitcockpit-agent-3.x.x-1.x86_64.rpm` package from the [r
 
 ### Uninstall old Agent
 ```
+cp /etc/openitcockpit-agent/config.cnf /etc/openitcockpit-agent/config.cnf.save
+cp /etc/openitcockpit-agent/customchecks.cnf /etc/openitcockpit-agent/customchecks.cnf.save
+
 rpm -e openitcockpit-agent
 ```
 
 ### Install new Agent
 ```
-cp /etc/openitcockpit-agent/config.cnf /etc/openitcockpit-agent/config.cnf.save
-cp /etc/openitcockpit-agent/customchecks.cnf /etc/openitcockpit-agent/customchecks.cnf.save
-
 rpm -i openitcockpit-agent-3.x.x-x.x86_64.rpm
-```
 
-Copy old configuration
-```
 mv /etc/openitcockpit-agent/config.cnf.save /etc/openitcockpit-agent/config.ini
 mv /etc/openitcockpit-agent/customchecks.cnf.save /etc/openitcockpit-agent/customchecks.ini
 
