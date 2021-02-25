@@ -23,7 +23,7 @@ Response:
 ```
 Status: 201 Created
 {
-    "uuid": "<uuid>",
+    "agentuuid": "<uuid>",
     "password": "32e8d6eefa9c50e07e9296cd0202126a5926dc4dd473400d3..."
 }
 ```
