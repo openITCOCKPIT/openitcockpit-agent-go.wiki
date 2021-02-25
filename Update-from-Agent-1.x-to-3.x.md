@@ -16,6 +16,7 @@ We apologize for any inconvenience.
 * [Arch Linux](#arch-linux)
 * [Windows](#windows)
 * [macOS](#macos)
+* [Breaking changes](#breaking-changes)
 
 ## Requirements
 - openITCOCKPIT >= 4.2
@@ -138,3 +139,27 @@ If you prefer you can also use the CLI:
 ```
 sudo installer -pkg openitcockpit-agent-3.x.x-darwin-amd64.pkg -target / -verbose
 ```
+
+## Breaking changes
+
+* The default file extension for the configuration files got changed from `.cnf` to `.ini` to enable highlighting in most editors and to support double click to edit on Windows.
+
+
+### Breaking checks
+
+The following list of checks have breaking changes and needs to be manually modified or re-created with the new Wizard.
+
+
+#### Linux / macOS
+* Sensor related checks got reimplemented.
+  - It's recommended to delete the old Sensor related services and recreated them via the Wizard 
+  - Support for Fans got removed
+* QUEMU got replaced with _libvirt_. All QUEMU related services needs to be deleted. Please see [how to enable libvirt support](https://github.com/it-novum/openitcockpit-agent-go/wiki/Build-binary#enable-libvirt-support-linux-only) and recreated the services via the Wizard 
+* Docker ?
+
+#### Windows
+* System Load / CPU Load on Windows got removed
+* Disk drive letters without trailing backslash [#1062](https://github.com/it-novum/openITCOCKPIT/issues/1062)
+  - The resolve the issue edit the service and remove the trailing backslash from the `Mountpoint` command argument. E.g.: `C:\` to `C:`
+* Windows Event Log Checks
+  - Windows Event Log got reimplemented. It's recommended to delete the old Windows Event Log related services and recreated them via the Wizard 
