@@ -162,4 +162,7 @@ The following list of checks have breaking changes and needs to be manually modi
 * Disk drive letters without trailing backslash [#1062](https://github.com/it-novum/openITCOCKPIT/issues/1062)
   - The resolve the issue edit the service and remove the trailing backslash from the `Mountpoint` command argument. E.g.: `C:\` to `C:`
 * Windows Event Log Checks
-  - Windows Event Log got reimplemented. It's recommended to delete the old Windows Event Log related services and recreated them via the Wizard 
+  - Windows Event Log got reimplemented. It's recommended to delete the old Windows Event Log related services and recreated them via the Wizard
+* Windows Services - The unique `Service name` is now used to determine if a service is running or not. Agent 1.x used the `Path to executable`.
+  - The resolve the issue edit the service and set the _Service name_ for the `Match` command argument.
+![Windows Service Name](https://raw.githubusercontent.com/it-novum/openitcockpit-agent-go/main/docs/images/windows_service_name.png)
