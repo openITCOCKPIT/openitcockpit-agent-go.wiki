@@ -53,6 +53,8 @@ apt-get install ./openitcockpit-agent_3.x.x_amd64.deb
 
 apt will ask you if you want to keep your current configuration files `/etc/openitcockpit-agent/config.ini` and `/etc/openitcockpit-agent/customchecks.ini`. Confirm with `N` or `O` to keep your current configuration.
 
+Please keep in mind to apply the [required configuration changes](#required-configuration-changes).
+
 ## Red Hat Linux / CentOS / openSUSE
 Download the latest `openitcockpit-agent-3.x.x-1.x86_64.rpm` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases).
 
@@ -73,6 +75,8 @@ mv /etc/openitcockpit-agent/customchecks.cnf.save /etc/openitcockpit-agent/custo
 
 systemctl restart openitcockpit-agent
 ```
+
+Please keep in mind to apply the [required configuration changes](#required-configuration-changes).
 
 ## Arch Linux
 Download the latest `openitcockpit-agent-3.x.x-1-x86_64.pkg.tar.zst` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases).
@@ -95,6 +99,8 @@ mv /etc/openitcockpit-agent/customchecks.cnf.save /etc/openitcockpit-agent/custo
 systemctl restart openitcockpit-agent
 ```
 
+Please keep in mind to apply the [required configuration changes](#required-configuration-changes).
+
 ## Windows
 Download the latest `openitcockpit-agent-3.x.x-amd64.msi` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases).
 
@@ -105,7 +111,8 @@ Copy old configuration
 2. Open `C:\Program Files\it-novum\openitcockpit-agent` with Windows Explorer
 3. Delete the default `config.ini` and `customchecks.ini`
 4. Rename the file `config.cnf` to `config.ini` and `customchecks.cnf` to `customchecks.ini`.
-5. Start service `openITCOCKPITAgent`
+5. Please keep in mind to apply the [required configuration changes](#required-configuration-changes).
+6. Start service `openITCOCKPITAgent`
 
 
 ## macOS
