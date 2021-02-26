@@ -8,9 +8,9 @@ We apologize for any inconvenience.
 
 ## Table of contents
 * [Requirements](#requirements)
+* [Required configuration changes](#required-configuration-changes)
 * [Pull Mode](#pull-mode)
 * [Push Mode](#push-mode)
-* [Required configuration changes](#required-configuration-changes)
 * [Update instructions](#update-instructions)
   - [Debian and Ubuntu](#debian-and-ubuntu)
   - [Red Hat Linux / CentOS / openSUSE](#red-hat-linux--centos--opensuse)
@@ -22,15 +22,6 @@ We apologize for any inconvenience.
 ## Requirements
 - openITCOCKPIT >= 4.2
 
-## Pull Mode
-openITCOCKPIT will automatically update your existing configuration for the openITCOCKPIT Monitoring Agent 3.x. Due to the fact that some checks have changed or got removed you should check for any services in Unknown state.
-
-### Resolve services in unknown state
-
-First of all take a look at the [breaking changes](#breaking-changes). Some services just needs to be modified a bit. Others may have to be recreated:
-1. Open the drop down menu of the host and click on "openITCOCKPIT Agent discovery" to start the wizard
-2. Follow the steps and re add all your services.
-
 ## Required configuration changes
 Comment out all blank values like `certfile =`, `autossl-csr-file =`, `auth =` and so on in `config.cnf` and `customchecks.cnf`
 
@@ -38,6 +29,21 @@ Also rename `customchecks.cfg` to `customchecks.ini` or comment out the line so 
 ```ini
 customchecks = /etc/openitcockpit-agent/customchecks.ini
 ```
+
+## Pull Mode
+openITCOCKPIT will automatically update your existing configuration for the openITCOCKPIT Monitoring Agent 3.x. Due to the fact that some checks have changed or got removed you should check for any services in Unknown state.
+
+1. Make sure your openITCOCKPIT Monitoring Server is running openITCOCKPIT Version 4.2 or newer
+2. Update the openITCOCKPIT Monitoring Agent by following the [Update instructions](#update-instructions)
+3. Refresh the monitoring configuration
+
+![Refresh monitoring configuration](https://openitcockpit.io/img/v4/beginners/openITCOCKPIT-Refresh-Monitoring-Config.png)
+
+### Resolve services in unknown state
+
+First of all take a look at the [breaking changes](#breaking-changes). Some services just needs to be modified a bit. Others may have to be recreated:
+1. Open the drop down menu of the host and click on "openITCOCKPIT Agent discovery" to start the wizard
+2. Follow the steps and re add all your services.
 
 
 ## Push Mode
