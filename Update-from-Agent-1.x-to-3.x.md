@@ -2,7 +2,7 @@ This documentation describes the best practice method of how to update from open
 
 Due to massive technical changes and improvements the update from version 1.x to 3.x isn't that seamless as you are used to it form the openITCOCKPIT ecosystem. Most of the services from Agents that are running in _Pull Mode_ should be fine. Some services like QEMU monitoring have been replaced. Others like support for Fans have been removed.
 
-Agents that are running in _Push Mode_ needs to be removed and re added from scratch.
+Agents that are running in _Push Mode_ needs Needs to be reassigned to the corresponding host manually.
 
 We apologize for any inconvenience.
 
@@ -11,11 +11,12 @@ We apologize for any inconvenience.
 * [Pull Mode](#pull-mode)
 * [Push Mode](#push-mode)
 * [Required configuration changes](#required-configuration-changes)
-* [Debian and Ubuntu](#debian-and-ubuntu)
-* [Red Hat Linux / CentOS / openSUSE](#red-hat-linux--centos--opensuse)
-* [Arch Linux](#arch-linux)
-* [Windows](#windows)
-* [macOS](#macos)
+* [Update instructions](#update-instructions)
+  - [Debian and Ubuntu](#debian-and-ubuntu)
+  - [Red Hat Linux / CentOS / openSUSE](#red-hat-linux--centos--opensuse)
+  - [Arch Linux](#arch-linux)
+  - [Windows](#windows)
+  - [macOS](#macos)
 * [Breaking changes](#breaking-changes)
 
 ## Requirements
@@ -24,7 +25,9 @@ We apologize for any inconvenience.
 ## Pull Mode
 openITCOCKPIT will automatically update your existing configuration for the openITCOCKPIT Monitoring Agent 3.x. Due to the fact that some checks have changed or got removed you should check for any services in Unknown state.
 
-Resolve services in unknown state
+### Resolve services in unknown state
+
+First of all take a look at the [breaking changes](#breaking-changes). Some services just needs to be modified a bit. Others may have to be recreated:
 1. Open the drop down menu of the host and click on "openITCOCKPIT Agent discovery" to start the wizard
 2. Follow the steps and re add all your services.
 
@@ -38,13 +41,45 @@ customchecks = /etc/openitcockpit-agent/customchecks.ini
 
 
 ## Push Mode
-Unfortunately the authentication and authorization method has completely changed and cannot be migrated automatically. There is no real upgrade path for Agents running in _Push Mode_ 😔
+A new authentication method got implemented to identify and authorize Agents running in Push mode. This change requires to reassign Agents to their corresponding hosts.
 
-Hosts that are running in Push Mode needs to get added to the monitoring System.
-1. Uninstall the Agent on the target device
-2. Delete all Services that are monitored through the openITCOCKPIT Monitoring Agent
-3. Open the drop down menu of the host and click on "openITCOCKPIT Agent discovery" to start the wizard
-4. Follow the steps and re add all your services.
+1. Make sure your openITCOCKPIT Monitoring Server is running openITCOCKPIT Version 4.2 or newer
+2. Update the openITCOCKPIT Monitoring Agent by following the [Update instructions](#update-instructions)
+3. Start the openITCOCKPIT Monitoring Agent on the target host.
+
+The log file of the agent should now frequently repeat the following line:
+```
+time="2021-02-26T08:29:03Z" level=error msg="Push Client: could not send state to server:  Invalid credentials or host not found"
+```
+
+This means that the Agent needs to be assigned to a host. (With Agent 1.x this process was called _trusted_)
+
+4. Assigned Agent to host
+Open the openITCOCKPIT web interface and navigate to `openITCOCKPIT Agent -> Agents Overview -> Push`. You should get a list of all Agents running in Push mode, that contacted your openITCOCKPIT server.
+
+Select the Agent and pick `Assign to host` from the drop down menu.
+![Assigned Agent to host](https://raw.githubusercontent.com/it-novum/openitcockpit-agent-go/main/docs/images/assign_to_host.jpg)
+
+5. Select the corresponding host from the drop down list and continue
+![Select host](https://raw.githubusercontent.com/it-novum/openitcockpit-agent-go/main/docs/images/select_host.jpg)
+
+It is also recommended to refresh the Agent configuration while you are stepping through the wizard.
+
+6. Check that you have selected the correct Agent. You can change it if required.
+![Check for correct Agent](https://raw.githubusercontent.com/it-novum/openitcockpit-agent-go/main/docs/images/select_agent.jpg)
+
+7. Refresh the monitoring configuration to apply the changes.
+
+![Refresh the monitoring configuration](https://raw.githubusercontent.com/it-novum/openitcockpit-agent-go/main/docs/images/refresh_config.jpg)
+
+
+8. Most of the services should now work again. Take a look at the [breaking changes](#breaking-changes). Some services just needs to be modified a bit. Others may have to be recreated
+
+![Services with new results](https://raw.githubusercontent.com/it-novum/openitcockpit-agent-go/main/docs/images/push_agent_services.png)
+
+
+# Update instructions
+The update process is different per operating system and frome linux distribution to linux distribution. Please follow the instructions carefully.
 
 ## Debian and Ubuntu
 Download the latest `openitcockpit-agent_3.x.x_amd64.deb` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases) and install the package via apt.
@@ -54,7 +89,10 @@ apt-get install ./openitcockpit-agent_3.x.x_amd64.deb
 
 apt will ask you if you want to keep your current configuration files `/etc/openitcockpit-agent/config.ini` and `/etc/openitcockpit-agent/customchecks.ini`. Confirm with `N` or `O` to keep your current configuration.
 
-Please keep in mind to apply the [required configuration changes](#required-configuration-changes).
+Please keep in mind to apply the [required configuration changes](#required-configuration-changes). If done restart the Agent
+```
+systemctl restart openitcockpit-agent
+```
 
 ## Red Hat Linux / CentOS / openSUSE
 Download the latest `openitcockpit-agent-3.x.x-1.x86_64.rpm` package from the [releases page](https://github.com/it-novum/openitcockpit-agent-go/releases).
