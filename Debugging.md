@@ -53,7 +53,7 @@ cd "C:\Program Files\it-novum\openitcockpit-agent"
 Stop-Service -Name openITCOCKPITAgent
 
 $env:OITC_AGENT_DEBUG="1"
-.\openitcockpit-agent.exe -c "$PWD\config.ini" -l "$env:TEMP\agent.log
+.\openitcockpit-agent.exe -c "$PWD\config.ini" -l "$env:TEMP\agent.log" --debug --verbose
 ```
 
 ## Query the Agent - Pull Mode with enabled AutoTLS
