@@ -2,7 +2,7 @@ Several settings can't be configured via config.ini but passed as a CLI paramete
 
 Path: `HKEY_LOCAL_MACHINE\SOFTWARE\it-novum\InstalledProducts\openitcockpit-agent`
 
-There you can add the following additional configuration keys. All keys must be of type string (`String Value`), even when the values are numeric!
+There you can add the following additional configuration keys. All keys must be of type string (`String Value` / `Zeichenfolge`), even when the values are numeric!
 
 | Key               | Default                    | Possible              |
 |-------------------|----------------------------|-----------------------|
