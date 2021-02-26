@@ -184,6 +184,14 @@ If you prefer you can also use the CLI:
 sudo installer -pkg openitcockpit-agent-3.x.x-darwin-amd64.pkg -target / -verbose
 ```
 
+Please keep in mind to apply the [required configuration changes](#required-configuration-changes) and restart the Agent if done.
+```
+sudo su
+/bin/launchctl stop com.it-novum.openitcockpit.agent
+
+/bin/launchctl start com.it-novum.openitcockpit.agent
+```
+
 ## Breaking changes
 
 * The default file extension for the configuration files got changed from `.cnf` to `.ini` to enable highlighting in most editors and to support double click to edit on Windows.
