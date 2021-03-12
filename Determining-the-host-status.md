@@ -44,3 +44,36 @@ In case of the default templates are missing on your system, you need to create 
 
 
 ## Push Mode
+
+In Push Mode, openITCOCKPIT can not actively query the host state from the target device. For this reason, openITCOCKPIT checks the timestamp of the last data transmission from the Monitoring Agent. If the Agent did not submit data for more than X minutes, the host switch into "Down" state.
+
+To enable this, edit the Host and pick `openITCOCKPIT Agent - Push` as host template  and refresh your monitoring configuration.
+openITCOCKPIT will no evaluate the timestamp of the last transmission to determine the host status.
+
+### Host template or command is missing
+
+In case of the default templates are missing on your system, you need to create them manually.
+
+#### Command
+
+| Field        | Value                                                                                       |
+|--------------|---------------------------------------------------------------------------------------------|
+| Command type | `Host check command`                                                                        |
+| Name         | `check-host-alive-oitc-agent-push`                                                          |
+| Command line | `/opt/openitc/frontend/bin/cake agent --check -H --hostuuid "$HOSTNAME$" --critical $ARG1$` |
+| ARG1         | `Age in seconds`                                                                            |
+
+#### Host template
+
+| Field                         | Value                                                                               |
+|-------------------------------|-------------------------------------------------------------------------------------|
+| Template name                 | `openITCOCKPIT Agent - Push`                                                        |
+| Template type                 | `Generic Template`                                                                  |
+| Description                   | `Host monitored via openITCOCKPIT Monitoring Agent operating in Push Mode` |
+| Check period                  | `24x7`                                                                              |
+| Enable active checks          | `Yes`                                                                               |
+| Check command                 | `check-host-alive-oitc-agent-push`                                                  |
+| ARG1                          | `120`                                                                               |
+| Check interval                | `60`                                                                                |
+| Retry interval                | `60`                                                                                |
+| Max. number of check attempts | `1`                                                                                 |
