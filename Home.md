@@ -7,6 +7,7 @@ Cross-Platform Monitoring Agent for [openITCOCKPIT](github.com/it-novum/openITCO
 * [Build binary](https://github.com/it-novum/openitcockpit-agent-go/wiki/Build-binary)
 * [Debugging](https://github.com/it-novum/openitcockpit-agent-go/wiki/Debugging)
 * [Define custom checks](https://github.com/it-novum/openitcockpit-agent-go/wiki/Define-custom-checks)
+* [Determining the host status](https://github.com/it-novum/openitcockpit-agent-go/wiki/Determining-the-host-status)
 * [Join Development](https://github.com/it-novum/openitcockpit-agent-go/wiki/Join-Development)
 * [openITCOCKPIT API](https://github.com/it-novum/openitcockpit-agent-go/wiki/openITCOCKPIT-API)
 * [Update from Agent 1.x to 3.x](https://github.com/it-novum/openitcockpit-agent-go/wiki/Update-from-Agent-1.x-to-3.x)
