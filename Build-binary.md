@@ -73,3 +73,27 @@ CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -o agent main.go
 See the [full list of supported operating systems and cpu architectures](https://github.com/golang/go/blob/master/src/go/build/syslist.go#L10-L11) of the Go programming language.
 
 Please notice: The openITCOCKPIT Monitoring Agent was built to run on Linux, Windows and macOS with the main focus to be compatible with amd64 and arm64 processors. If you try to build the code for any other architecture or OS, please keep in mind that maybe the underlying libraries needs to be patched as well.
+
+---
+
+### Native on different hardware
+This section contain real world examples of how to compile the openITCOCKPIT Monitoring Agent on different hardware platforms.
+
+#### ARMv6 Support (Raspberry Pi 1)
+
+Installing go
+```
+wget https://golang.org/dl/go1.16.3.linux-armv6l.tar.gz
+tar -C /usr/local -xzf go1.16.3.linux-armv6l.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+```
+
+
+Build openITCOCKPIT Monitoring Agent for ARMv6
+```
+CGO_ENABLED=0 GOARCH=arm GOARM=6 go build -o openitcockpit-agent main.go
+```
+
+More information about go on ARM can be found here: https://github.com/golang/go/wiki/GoArm
+
+![Raspberry Pi 1 running the openITCOCKPIT Monitoring Agent](https://raw.githubusercontent.com/it-novum/openitcockpit-agent-go/main/docs/images/Raspberry_Pi_1.jpg)
