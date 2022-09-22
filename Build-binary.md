@@ -32,7 +32,7 @@ You can use the command `ldd agent` to get a list of all dynamic linked librarie
 
 
 ### Enable diskio support on macOS (enabled by default)
-On macOS the agent is not free of dependencies. For collecting For collecting statistics about Disk IO some system libraries are required. 
+On macOS the agent is not free of dependencies. For collecting statistics about Disk IO some system libraries are required. 
 
 These libraries are available on macOS by default so we decided to enable Disk IO monitoring by default.
 ```
