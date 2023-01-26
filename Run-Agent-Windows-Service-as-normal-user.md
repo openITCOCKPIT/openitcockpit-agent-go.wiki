@@ -6,10 +6,8 @@
 5. Change Owner to the user which should run the Agent Services
 
 **Perflib Permissions**
-1. Open Windows Registy Editor
-2. Change to `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib`
-3. Right click on Perflib and select permissions
-4. Add the user which should run the Agent Services and select Read Rights
+To be able to access Performance Values, you need to add the user which should run the Agent Service
+into the Group "Performance Monitor Users"
 
 **Configuration of Windows Service**
 1. Open Windows Services
