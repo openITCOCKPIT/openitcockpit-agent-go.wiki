@@ -7,7 +7,7 @@
 
 **Perflib Permissions**
 1. Open Windows Registy Editor
-2. Change to "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib"
+2. Change to `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib`
 3. Right click on Perflib and select permissions
 4. Add the user which should run the Agent Services and select Read Rights
 
