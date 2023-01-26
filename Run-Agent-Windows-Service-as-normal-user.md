@@ -11,7 +11,7 @@
 3. Right click on Perflib and select permissions
 4. Add the user which should run the Agent Services and select Read Rights
 
-**Configuration of Windows Service **
+**Configuration of Windows Service**
 1. Open Windows Services
 2. right click on the openITCOCKPIT Agent service
 3. Go to Properties -> Log On
