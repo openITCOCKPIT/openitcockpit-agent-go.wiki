@@ -6,6 +6,7 @@
 5. Change Owner to the user which should run the Agent Services
 
 **Perflib Permissions**
+
 To be able to access Performance Values, you need to add the user which should run the Agent Service
 into the Group "Performance Monitor Users"
 
