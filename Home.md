@@ -14,6 +14,7 @@ Cross-Platform Monitoring Agent for [openITCOCKPIT](github.com/it-novum/openITCO
 * [Web server API](https://github.com/it-novum/openitcockpit-agent-go/wiki/Web-server-API)
 * [Windows Service Configuration](https://github.com/it-novum/openitcockpit-agent-go/wiki/Windows-Service-Configuration)
 * [Run Agent Windows Service as normal user](https://github.com/it-novum/openitcockpit-agent-go/wiki/Run-Agent-Windows-Service-as-normal-user)
+* [Run Agent Linux Service as normal user](https://github.com/it-novum/openitcockpit-agent-go/wiki/Run-Agent-Linux-Service-as-normal-user)
 
 ## Do you want to improve this documentation?
 If you found any issues or errors in the Wiki, please feel free to edit the page.
