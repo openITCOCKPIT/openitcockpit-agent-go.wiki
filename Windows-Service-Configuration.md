@@ -1,15 +1,3 @@
-Several settings can't be configured via config.ini but passed as a CLI parameter. On Windows the Agent usually runs as Windows Service. You can set the following parameters via the Windows Registry.
+The openITCOCKPIT Monitoring Agent wiki on GitHub has moved to https://docs.openitcockpit.io
 
-Path: `HKEY_LOCAL_MACHINE\SOFTWARE\it-novum\InstalledProducts\openitcockpit-agent`
-
-There you can add the following additional configuration keys. All keys must be of type string (`String Value` / `Zeichenfolge`), even when the values are numeric!
-
-| Key               | Default                    | Possible              |
-|-------------------|----------------------------|-----------------------|
-| InstallLocation   |                            | **Never change this** |
-| ConfigurationPath | InstallLocation/config.cnf | Any valid path        |
-| LogPath           | InstallLocation/agent.log  | Any valid path        |
-| LogRotate         | 3                          | 0 - N (0 == disable)  |
-| Verbose           | 0                          | 0 or 1                |
-| Debug             | 0                          | 0 or 1                |
-
+Try [https://docs.openitcockpit.io/en/agent/windows-service/](https://docs.openitcockpit.io/en/agent/windows-service/).
