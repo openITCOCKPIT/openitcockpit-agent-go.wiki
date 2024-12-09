@@ -1,12 +1,3 @@
-`systemctl stop openitcockpit-agent.service`
+The openITCOCKPIT Monitoring Agent wiki on GitHub has moved to https://docs.openitcockpit.io
 
-`systemctl edit --full openitcockpit-agent.service`
-
-Hier den Benutzer root durch den nicht privilegierten seiner Wahl "user12345" austauschen.
-Im Anschluss die Berechtigungen auf die Agenten Ordner anpassen.
-
-`chown -R user12345: /etc/openitcockpit-agent/`
-
-`chown -R user12345: /var/log/openitcockpit-agent/`
-
-`systemctl start openitcockpit-agent.service`
+Try [https://docs.openitcockpit.io/en/agent/run-as-normal-user/](https://docs.openitcockpit.io/en/agent/run-as-normal-user/).
