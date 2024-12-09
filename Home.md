@@ -1,3 +1,3 @@
 The openITCOCKPIT Monitoring Agent wiki on GitHub has moved to https://docs.openitcockpit.io
 
-Try [https://docs.openitcockpit.io/agent/overview/](https://docs.openitcockpit.io/agent/overview/).
+Try [https://docs.openitcockpit.io/en/agent/overview/](https://docs.openitcockpit.io/en/agent/overview/).
